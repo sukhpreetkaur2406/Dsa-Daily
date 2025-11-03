@@ -1,0 +1,68 @@
+class Node {
+    int data;
+    Node next;
+
+    Node(int data) {
+        this.data = data;
+        this.next = null;
+    }
+}
+
+public class SplitLinkedList {
+    
+   
+    static void printList(Node head) {
+        Node current = head;
+        while (current != null) {
+            System.out.print(current.data + " ");
+            current = current.next;
+        }
+        System.out.println();
+    }
+
+
+    static void splitList(Node head, Node[] result) {
+        Node oddDummy = new Node(0);   
+        Node evenDummy = new Node(0);  
+
+        Node odd = oddDummy;
+        Node even = evenDummy;
+        int index = 1;
+
+        while (head != null) {
+            if (index % 2 == 1) {
+                odd.next = head;
+                odd = odd.next;
+            } else {
+                even.next = head;
+                even = even.next;
+            }
+            head = head.next;
+            index++;
+        }
+
+        odd.next = null;
+        even.next = null;
+
+        result[0] = oddDummy.next;
+        result[1] = evenDummy.next;
+    }
+
+    public static void main(String[] args) {
+       
+        Node head = new Node(1);
+        head.next = new Node(2);
+        head.next.next = new Node(3);
+        head.next.next.next = new Node(4);
+        head.next.next.next.next = new Node(5);
+
+        Node[] result = new Node[2];
+        splitList(head, result);
+
+        System.out.print("Odd-positioned list: ");
+        printList(result[0]);
+
+        System.out.print("Even-positioned list: ");
+        printList(result[1]);
+    }
+}
